@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Raj Brothers </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /*
+        ========================================
+        GLOBAL STYLES & LIGHT THEME VARIABLES
+        ========================================
+        */
+        :root {
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --accent-color: #0d6efd;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-secondary);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h6,
+        h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+        }
+
+        .btn-brand {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--bg-white);
+            font-weight: 500;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-brand:hover,
+        .btn-brand:focus {
+            background-color: #0b5ed7;
+            border-color: #0b5ed7;
+            color: var(--bg-white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /*
+        ========================================
+        NAVIGATION BAR
+        ========================================
+        */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Cart icon badge */
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        #cart-count-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            font-size: 0.7rem;
+            line-height: 1;
+        }
+
+        /*
+        ========================================
+        HERO SECTION / CAROUSEL
+        ========================================
+        */
+        .carousel-item {
+            height: 100vh;
+            min-height: 600px;
+            background-size: cover;
+            background-position: center;
+            /* Placeholder for images that won't load from /images/ */
+            background-color: #333;
+        }
+
+        /* Specific placeholders for visual consistency */
+        .carousel-item:nth-child(1) {
+            background-image: url('/images/slideone.webp');
+        }
+
+        .carousel-item:nth-child(2) {
+            background-image: url('/images/slidetwo.webp');
+        }
+
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-caption {
+            bottom: 50%;
+            transform: translateY(50%);
+        }
+
+        .carousel-caption h1 {
+            font-size: 4.5rem;
+            color: var(--bg-white);
+            text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-caption p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /*
+        ========================================
+        PRODUCT & CARD STYLES
+        ========================================
+        */
+        .filter-buttons .btn {
+            margin: 5px;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-buttons .btn.active,
+        .filter-buttons .btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--bg-white);
+        }
+
+        .product-card .card {
+            background-color: var(--bg-white);
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .product-card .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img-top {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            top: 15px;
+            left: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: var(--accent-color);
+            color: var(--bg-white);
+            border-radius: 50px;
+            padding: 5px 12px;
+        }
+
+        /*
+        ========================================
+        NEW STYLES FOR CART, MODALS & TOAST
+        ========================================
+        */
+        /* Cart Item Styling */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .cart-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Cart Offcanvas Footer */
+        .offcanvas-footer {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .offcanvas-footer .h6 {
+            color: var(--text-primary) !important;
+            font-weight: 700;
+        }
+
+        /* Toast Notification */
+        #toast-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1060;
+            /* Higher than modals */
+            min-width: 250px;
+        }
+
+        /* Overriding some default Bootstrap styles for toast to match design */
+        #toast-notification .toast-body {
+            font-weight: 500;
+        }
+
+        /* Testimonials, Newsletter, etc. (Original styles unchanged) */
+        .testimonial-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-card .quote-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+
+        .testimonial-card .stars {
+            color: #ffc107;
+        }
+
+        .testimonial-card .customer-name {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        #newsletter {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('/images/gucci.webp') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        #newsletter .form-control {
+            height: 58px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+        }
+
+        #newsletter .form-control:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        #newsletter .input-group .btn-brand {
+            border-radius: 50px;
+        }
+
+        .brand-logo {
+            height: 80px;
+            filter: opacity(1);
+            transition: all 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            filter: grayscale(0%) opacity(1);
+        }
+
+        .contact-detail-card {
+            background-color: var(--bg-white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .contact-detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-detail-card .icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+        }
+
+        .contact-detail-card h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        footer {
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-icons a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        #backToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1030;
+            border: none;
+            background-color: var(--accent-color);
+            color: var(--bg-white);
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+        }
+
+        #backToTopBtn:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav">
+
+    <header>
+        <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="#"><b> Raj Brothers </b></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#new-arrivals">New</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#categories">Collection</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+                        <li class="nav-item" id="login-nav-item"><a class="nav-link" href="#" data-bs-toggle="modal"
+                                data-bs-target="#loginModal">Login</a></li>
+                        <li class="nav-item" id="signup-nav-item"><a class="btn btn-brand btn-sm p-2 ms-lg-2" href="#"
+                                data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</a></li>
+
+                        <li class="nav-item dropdown d-none" id="user-nav-dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Welcome, <span id="username-display">User</span>!
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="#">My Profile</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item ms-lg-3">
+                            <div class="cart-icon-container" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                                <i class="fas fa-shopping-cart fs-5"></i>
+                                <span class="badge rounded-pill bg-danger" id="cart-count-badge">0</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="carousel-caption text-center">
+                            <h1>Style Redefined</h1>
+                            <p class="lead fs-4">Discover timeless trends and modern essentials for every generation.
+                            </p>
+                            <a href="#categories" class="btn btn-brand btn-sm mt-3 fs-5">Shop The Collection</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="carousel-caption text-center">
+                            <h1>The Autumn Edit</h1>
+                            <p class="lead fs-4">Stay warm and stylish with our new jackets and shirts.</p>
+                            <a href="#new-arrivals" class="btn btn-brand btn-sm mt-3 fs-5">Explore New Arrivals</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel"
+                    data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span
+                        class="visually-hidden">Previous</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel"
+                    data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span
+                        class="visually-hidden">Next</span></button>
+            </div>
+        </section>
+
+        <section id="new-arrivals" class="section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center section-title">
+                        <h2>Fresh On The Hanger</h2>
+                        <p>Check out the latest additions to our curated collection.</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6 product-card" data-id="1" data-name="Breezy Linen Shirt"
+                        data-price="69.99"
+                        data-img-src="/images/BreezyLinenShirt.webp"
+                        data-img-placeholder="https://placehold.co/300x300/a3c4f7/ffffff?text=Linen+Shirt">
+                        <div class="card h-100 position-relative">
+                            <span class="badge badge-new position-absolute">New</span>
+                            <img src="/images/BreezyLinenShirt.webp" class="card-img-top" alt="Linen Shirt">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Breezy Linen Shirt</h6>
+                                <p class="card-text text-secondary">Perfect for warm-weather style.</p>
+                                <p class="card-text h6 text-primary"><strong>$69.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn"
+                                    data-bs-toggle="modal">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 product-card" data-id="2" data-name="Urban Bomber Jacket"
+                        data-price="129.99"
+                        data-img-src="/images/UrbanBomberJacket.webp"
+                        data-img-placeholder="https://placehold.co/300x300/495057/ffffff?text=Bomber+Jacket">
+                        <div class="card h-100 position-relative">
+                            <span class="badge badge-new position-absolute">New</span>
+                            <img src="/images/UrbanBomberJacket.webp" class="card-img-top" alt="Bomber Jacket">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Urban Bomber Jacket</h6>
+                                <p class="card-text text-secondary">Sleek, modern, and versatile.</p>
+                                <p class="card-text h6 text-primary"><strong>$129.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 product-card" data-id="3" data-name="Stretch Chino Pants"
+                        data-price="79.99"
+                        data-img-src="/images/StretchChinoPants.webp"
+                        data-img-placeholder="https://placehold.co/300x300/6c757d/ffffff?text=Chino+Pants">
+                        <div class="card h-100 position-relative">
+                            <span class="badge badge-new position-absolute">New</span>
+                            <img src="/images/StretchChinoPants.webp" class="card-img-top" alt="Chino Pants">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Stretch Chino Pants</h6>
+                                <p class="card-text text-secondary">Comfortable for work or play.</p>
+                                <p class="card-text h6 text-primary"><strong>$79.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 product-card" data-id="4" data-name="Formal Shirt" data-price="249.99"
+                        data-img-src="/images/FormalShirt.webp"
+                        data-img-placeholder="https://placehold.co/300x300/0d6efd/ffffff?text=Formal+Shirt">
+                        <div class="card h-100 position-relative">
+                            <span class="badge badge-new position-absolute">New</span>
+                            <img src="/images/FormalShirt.webp" class="card-img-top" alt="Formal Shirt">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Formal Shirt</h6>
+                                <p class="card-text text-secondary">Perfect for special occasions.</p>
+                                <p class="card-text h6 text-primary"><strong>$249.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories" class="section-padding" style="background-color: var(--bg-white);">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center section-title">
+                        <h2>Our Full Collection</h2>
+                        <p>Browse our curated selection of high-quality men's apparel.</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-center mb-5 filter-buttons">
+                        <button class="btn btn-sm active" data-filter="all">All</button>
+                        <button class="btn btn-sm" data-filter="t-shirt">T-Shirts</button>
+                        <button class="btn btn-sm" data-filter="shirt">Shirts</button>
+                        <button class="btn btn-sm" data-filter="jeans">Jeans</button>
+                        <button class="btn btn-sm" data-filter="jacket">Jackets</button>
+                        <button class="btn btn-sm" data-filter="accessories">Accessories</button>
+                    </div>
+                </div>
+                <div class="row g-4 product-grid">
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="t-shirt" data-id="5"
+                        data-name="Classic White Tee" data-price="24.99"
+                        data-img-src="/images/ClassicWhiteTee.webp"
+                        data-img-placeholder="https://placehold.co/300x300/6c757d/ffffff?text=White+Tee">
+                        <div class="card h-100">
+                            <img src="/images/ClassicWhiteTee.webp" class="card-img-top" alt="White T-Shirt">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Classic White Tee</h6>
+                                <p class="card-text text-secondary">Premium 100% cotton.</p>
+                                <p class="card-text h6 text-primary"><strong>$24.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="jacket" data-id="6"
+                        data-name="Denim Trucker Jacket" data-price="89.99"
+                        data-img-src="/images/DenimTruckerJacket.webp"
+                        data-img-placeholder="https://placehold.co/300x300/212529/ffffff?text=Denim+Jacket">
+                        <div class="card h-100">
+                            <img src="/images/DenimTruckerJacket.webp" class="card-img-top" alt="Denim Jacket">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Denim Trucker Jacket</h6>
+                                <p class="card-text text-secondary">A timeless staple.</p>
+                                <p class="card-text h6 text-primary"><strong>$89.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="jeans" data-id="7"
+                        data-name="Slim Fit Jeans" data-price="74.99"
+                        data-img-src="/images/SlimFitJeans.webp"
+                        data-img-placeholder="https://placehold.co/300x300/343a40/ffffff?text=Slim+Jeans">
+                        <div class="card h-100">
+                            <img src="/images/SlimFitJeans.webp" class="card-img-top" alt="Slim Fit Jeans">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Slim Fit Jeans</h6>
+                                <p class="card-text text-secondary">Dark wash stretch denim.</p>
+                                <p class="card-text h6 text-primary"><strong>$74.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="shirt" data-id="8"
+                        data-name="Oxford Button-Down" data-price="59.99"
+                        data-img-src="/images/OxfordButton-Down.webp"
+                        data-img-placeholder="https://placehold.co/300x300/e9ecef/212529?text=Oxford+Shirt">
+                        <div class="card h-100">
+                            <img src="/images/OxfordButton-Down.webp" class="card-img-top" alt="Oxford Shirt">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Oxford Button-Down</h6>
+                                <p class="card-text text-secondary">Crisp and versatile.</p>
+                                <p class="card-text h6 text-primary"><strong>$59.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="t-shirt" data-id="9"
+                        data-name="Graphic Print Tee" data-price="29.99"
+                        data-img-src="/images/GraphicPrintTee.webp"
+                        data-img-placeholder="https://placehold.co/300x300/f8f9fa/0d6efd?text=Graphic+Tee">
+                        <div class="card h-100">
+                            <img src="/images/GraphicPrintTee.webp" class="card-img-top" alt="Graphic T-Shirt">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Graphic Print Tee</h6>
+                                <p class="card-text text-secondary">Soft-touch jersey fabric.</p>
+                                <p class="card-text h6 text-primary"><strong>$29.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="accessories" data-id="10"
+                        data-name="Classic Leather Belt" data-price="45.00"
+                        data-img-src="/images/ClassicLeatherBelt.webp"
+                        data-img-placeholder="https://placehold.co/300x300/6c757d/ffffff?text=Leather+Belt">
+                        <div class="card h-100">
+                            <img src="/images/ClassicLeatherBelt.webp" class="card-img-top" alt="Leather Belt">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Classic Leather Belt</h6>
+                                <p class="card-text text-secondary">Genuine leather.</p>
+                                <p class="card-text h6 text-primary"><strong>$45.00</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="jacket" data-id="11"
+                        data-name="Leather Biker Jacket" data-price="199.99"
+                        data-img-src="/images/LeatherBikerJacket.webp"
+                        data-img-placeholder="https://placehold.co/300x300/212529/ffffff?text=Biker+Jacket">
+                        <div class="card h-100">
+                            <img src="/images/LeatherBikerJacket.webp" class="card-img-top" alt="Leather Jacket">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Leather Biker Jacket</h6>
+                                <p class="card-text text-secondary">Bold style, premium quality.</p>
+                                <p class="card-text h6 text-primary"><strong>$199.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 product-card" data-category="shirt" data-id="12"
+                        data-name="Plaid Flannel Shirt" data-price="64.99"
+                        data-img-src="/images/PlaidFlannelShirt.webp"
+                        data-img-placeholder="https://placehold.co/300x300/a3c4f7/212529?text=Flannel+Shirt">
+                        <div class="card h-100">
+                            <img src="/images/PlaidFlannelShirt.webp" class="card-img-top" alt="Flannel Shirt">
+                            <div class="card-body text-center pb-0">
+                                <h6 class="card-title">Plaid Flannel Shirt</h6>
+                                <p class="card-text text-secondary">Comfortable and rugged.</p>
+                                <p class="card-text h6 text-primary"><strong>$64.99</strong></p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-center pt-0 pb-3">
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center section-title">
+                        <h2>What Our Customers Say</h2>
+                        <p>We take pride in our quality and service. Here's what our customers think.</p>
+                    </div>
+                </div>
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <i class="fas fa-quote-left quote-icon mb-3"></i>
+                            <p>"The quality of the denim jacket I bought is incredible. It feels and looks so premium.
+                                Fast shipping too!"</p>
+                            <div class="stars mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="customer-name mb-0">- Ajit Kumar Pal </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card"><i class="fas fa-quote-left quote-icon mb-3"></i>
+                            <p>"I'm very particular about my t-shirts, and the classic white tee from Raj Brothers is
+                                the
+                                best I've owned. So soft!"</p>
+                            <div class="stars mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="customer-name mb-0">- Pardeep Kumar </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card"><i class="fas fa-quote-left quote-icon mb-3"></i>
+                            <p>"Great customer service. I had a question about sizing and they responded right away. My
+                                flannel shirt fits perfectly."</p>
+                            <div class="stars mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star-half-alt"></i></div>
+                            <p class="customer-name mb-0">- Kartik </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="newsletter" class="section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center section-title">
+                        <h2>Join The Club</h2>
+                        <p>Sign up for our newsletter to get exclusive deals, style tips, and be the first to know about
+                            new arrivals.</p>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-7">
+                        <form action="#">
+                            <div class="input-group"><input type="email" class="form-control"
+                                    placeholder="Enter your email address" required><button class="btn btn-brand"
+                                    type="submit">Subscribe</button></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="brands" class="py-5" style="background-color: var(--bg-white);">
+            <div class="container">
+                <div class="row text-center align-items-center g-4">
+                    <div class="col-lg-2 col-md-4 col-6"><img src="/images/burberry.webp" alt="Brand A"
+                            class="img-fluid brand-logo"></div>
+                    <div class="col-lg-2 col-md-4 col-6"><img src="/images/ck.webp" alt="Brand B"
+                            class="img-fluid brand-logo"></div>
+                    <div class="col-lg-2 col-md-4 col-6"><img src="/images/montycarlo.webp" alt="Brand C"
+                            class="img-fluid brand-logo"></div>
+                    <div class="col-lg-2 col-md-4 col-6"><img src="/images/zara.webp" alt="Brand D"
+                            class="img-fluid brand-logo"></div>
+                    <div class="col-lg-2 col-md-4 col-6"><img src="/images/tommy.png" alt="Brand E"
+                            class="img-fluid brand-logo"></div>
+                    <div class="col-lg-2 col-md-4 col-6"><img src="/images/gucci.webp" alt="Brand F"
+                            class="img-fluid brand-logo"></div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center section-title">
+                        <h2>Get In Touch</h2>
+                        <p>We are a local shop based in Ludhiana. Visit us, give us a call, or send a message below!</p>
+                    </div>
+                </div>
+                <div class="row text-center mb-5 justify-content-center">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="contact-detail-card h-100"><i class="fas fa-map-marker-alt icon mb-3"></i>
+                            <h6>Our Address</h6>
+                            <p class="mb-0">Model Town<br>Ludhiana, Punjab, 141001</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="contact-detail-card h-100"><i class="fas fa-phone icon mb-3"></i>
+                            <h6>Call Us</h6><a href="tel:+919876543210"
+                                class="text-decoration-none text-secondary d-block">+91 **********</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="contact-detail-card h-100"><i class="fas fa-envelope icon mb-3"></i>
+                            <h6>Email Us</h6><a href="mailto:contact. Raj Brothers.ldh@example.com"
+                                class="text-decoration-none text-secondary d-block">contact. Raj
+                                rajbrothers@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <form action="#" class="row g-3">
+                            <div class="form-group col-md-6"><input type="text" class="form-control"
+                                    placeholder="Your Name" required></div>
+                            <div class="form-group col-md-6"><input type="email" class="form-control"
+                                    placeholder="Your Email" required></div>
+                            <div class="form-group col-12"><input type="text" class="form-control" placeholder="Subject"
+                                    required></div>
+                            <div class="form-group col-12"><textarea rows="5" class="form-control"
+                                    placeholder="Your Message" required></textarea></div>
+                            <div class="form-group col-12 text-center mt-4"><button type="submit"
+                                    class="btn btn-brand">Send Message</button></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-1">
+        <div class="container text-center">
+            <div class="social-icons mb-3">
+                <a href="www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+                <a href="www.twitter.com"><i class="fab fa-twitter"></i></a>
+                <a href="www.instagram.com"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 Raj Brothers . All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">Login</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="login-email" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="login-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="login-password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="login-password" required>
+                        </div>
+                        <div id="login-error" class="text-danger mb-3 d-none">Invalid credentials.</div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="signupModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">Create Account</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signup-form">
+                        <div class="mb-3">
+                            <label for="signup-name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signup-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signup-email" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signup-email" required>
+                            <div id="signup-email-error" class="text-danger mt-1 d-none">Email already in use.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signup-password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signup-password" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h6 class="offcanvas-title text-primary" id="cartOffcanvasLabel">Your Shopping Cart</h6>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cart-items-container">
+                <p id="empty-cart-message" class="text-center text-muted mt-5">Your cart is empty.</p>
+            </div>
+        </div>
+        <div class="offcanvas-footer border-top p-3">
+            <div class="d-flex justify-content-between h6 text-primary">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="btn btn-brand w-100 mt-3" id="checkout-btn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="toast align-items-center text-white bg-success border-0" role="alert"
+        aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toast-message">
+                Item added to cart!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                aria-label="Close"></button>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Elements for Auth ---
+            const loginNavItem = document.getElementById('login-nav-item');
+            const signupNavItem = document.getElementById('signup-nav-item');
+            const userNavDropdown = document.getElementById('user-nav-dropdown');
+            const usernameDisplay = document.getElementById('username-display');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            // --- DOM Elements for Cart ---
+            const cartCountBadge = document.getElementById('cart-count-badge');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartTotalElement = document.getElementById('cart-total');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const toastNotification = document.getElementById('toast-notification');
+
+            // --- Global Cart State ---
+            let cart = {};
+
+            // ===================================================================
+            // AUTHENTICATION LOGIC (FOR DEMO)
+            // ===================================================================
+
+            /**
+             * Updates the navbar to show the logged-in user's view.
+             * @param {string} username The name of the user to display.
+             */
+            const showLoggedInState = (username) => {
+                // Update the welcome message
+                usernameDisplay.textContent = username;
+
+                // Hide login/signup buttons
+                loginNavItem.classList.add('d-none');
+                signupNavItem.classList.add('d-none');
+
+                // Show the user dropdown menu
+                userNavDropdown.classList.remove('d-none');
+
+                // Store the user's name in browser storage to persist the session
+                localStorage.setItem('loggedInUser', username);
+            };
+
+            /**
+             * Resets the navbar to the default logged-out view.
+             */
+            const showLoggedOutState = () => {
+                // Show login/signup buttons
+                loginNavItem.classList.remove('d-none');
+                signupNavItem.classList.remove('d-none');
+
+                // Hide the user dropdown menu
+                userNavDropdown.classList.add('d-none');
+
+                // Remove the user from browser storage
+                localStorage.removeItem('loggedInUser');
+            };
+
+            // Login Form Submission
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault(); // Stop the form from submitting
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                // For demo, just check if fields are not empty
+                if (email && password) {
+                    // Simulate successful login
+                    const username = email.split('@')[0]; // Use the part before @ as the username
+                    showLoggedInState(username);
+
+                    // Hide the modal
+                    const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                    loginModal.hide();
+                    showToast(`Welcome back, ${username}!`);
+                } else {
+                    document.getElementById('login-error').classList.remove('d-none');
+                }
+            });
+
+            // Sign Up Form Submission
+            document.getElementById('signup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+
+                // For demo, just check if fields are not empty
+                if (name && email && password) {
+                    // Simulate successful signup and log the user in
+                    showLoggedInState(name);
+
+                    // Hide the modal
+                    const signupModal = bootstrap.Modal.getInstance(document.getElementById('signupModal'));
+                    signupModal.hide();
+                    showToast('Account created successfully!');
+                }
+            });
+
+            // Logout Button Click
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showLoggedOutState();
+                showToast('You have been logged out.');
+            });
+
+            // On page load, check if a user was already logged in
+            const checkLoginStatus = () => {
+                const loggedInUser = localStorage.getItem('loggedInUser');
+                if (loggedInUser) {
+                    showLoggedInState(loggedInUser);
+                }
+            };
+
+            // ===================================================================
+            // CART LOGIC (UPDATED: Changed addItemToCart to use data-img-src)
+            // ===================================================================
+            const formatCurrency = (amount) => `$${amount.toFixed(2)}`;
+
+            const showToast = (message) => {
+                document.getElementById('toast-message').textContent = message;
+                const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastNotification);
+                toastBootstrap.show();
+            };
+
+            const updateCartUI = () => {
+                let totalItems = 0;
+                let totalPrice = 0;
+                cartItemsContainer.innerHTML = '';
+                const cartItemKeys = Object.keys(cart);
+                if (cartItemKeys.length === 0) {
+                    emptyCartMessage.classList.remove('d-none');
+                    checkoutBtn.disabled = true;
+                } else {
+                    emptyCartMessage.classList.add('d-none');
+                    checkoutBtn.disabled = false;
+                    cartItemKeys.forEach(itemId => {
+                        const item = cart[itemId];
+                        const itemTotal = item.price * item.quantity;
+                        totalItems += item.quantity;
+                        totalPrice += itemTotal;
+                        const itemHtml = `
+                            <div class="cart-item" data-id="${item.id}">
+                                <img src="${item.img}" alt="${item.name}" class="img-fluid" onerror="this.onerror=null;this.src='https://placehold.co/80x80/6c757d/ffffff?text=Item'">
+                                <div class="cart-item-info">
+                                    <h6 class="mb-0 text-primary">${item.name}</h6>
+                                    <small class="text-secondary">${formatCurrency(item.price)} x ${item.quantity}</small>
+                                </div>
+                                <div class="cart-item-actions ms-auto">
+                                    <div class="input-group input-group-sm me-2" style="width: 100px;">
+                                        <button class="btn btn-outline-secondary btn-decrease" data-id="${item.id}" type="button">-</button>
+                                        <input type="text" class="form-control text-center" value="${item.quantity}" readonly>
+                                        <button class="btn btn-outline-secondary btn-increase" data-id="${item.id}" type="button">+</button>
+                                    </div>
+                                    <button class="btn btn-danger btn-sm btn-remove" data-id="${item.id}" title="Remove Item"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        `;
+                        cartItemsContainer.insertAdjacentHTML('beforeend', itemHtml);
+                    });
+                }
+                cartCountBadge.textContent = totalItems;
+                cartTotalElement.textContent = formatCurrency(totalPrice);
+                attachCartItemListeners();
+            };
+
+            const addItemToCart = (product) => {
+                const id = product.id;
+                const price = parseFloat(product.price);
+                const img = product.img;
+                if (cart[id]) {
+                    cart[id].quantity += 1;
+                } else {
+                    cart[id] = { ...product, id, price, quantity: 1, img };
+                }
+                updateCartUI();
+                showToast(`${product.name} added!`);
+            };
+
+            const handleQuantityChange = (event) => {
+                const target = event.target.closest('button');
+                if (!target) return;
+                const itemId = target.dataset.id;
+                if (!itemId || !cart[itemId]) return;
+
+                if (target.classList.contains('btn-increase')) {
+                    cart[itemId].quantity += 1;
+                } else if (target.classList.contains('btn-decrease')) {
+                    cart[itemId].quantity -= 1;
+                    if (cart[itemId].quantity <= 0) delete cart[itemId];
+                } else if (target.classList.contains('btn-remove')) {
+                    delete cart[itemId];
+                }
+                updateCartUI();
+            };
+
+            const attachCartItemListeners = () => {
+                cartItemsContainer.removeEventListener('click', handleQuantityChange);
+                cartItemsContainer.addEventListener('click', handleQuantityChange);
+            };
+            
+            // NOTE: The `product-card` divs now use a new `data-img-src` attribute 
+            // to store the correct image path, and the logic below is updated to use it.
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productCard = e.target.closest('.product-card');
+                    if (!productCard) return;
+                    const product = {
+                        id: productCard.dataset.id,
+                        name: productCard.dataset.name,
+                        price: productCard.dataset.price,
+                        // === UPDATED LINE: Use the actual image source from the new attribute ===
+                        img: productCard.dataset.imgSrc 
+                        // The original was: img: productCard.dataset.imgPlaceholder
+                    };
+                    addItemToCart(product);
+                });
+            });
+            
+             // Other event listeners from original file
+            document.querySelectorAll('.filter-buttons .btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    document.querySelector('.filter-buttons .btn.active').classList.remove('active');
+                    e.target.classList.add('active');
+                    const filter = e.target.dataset.filter;
+                    document.querySelectorAll('.product-grid .product-card').forEach(card => {
+                        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+                    });
+                });
+            });
+
+            // Back to top button
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            window.onscroll = () => {
+                backToTopBtn.style.display = (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) ? "block" : "none";
+            };
+            backToTopBtn.addEventListener('click', () => {
+                document.body.scrollTop = 0;
+                document.documentElement.scrollTop = 0;
+            });
+            
+             // Disable other forms for demonstration
+            document.getElementById('checkout-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Checkout functionality is not implemented in this demo.");
+            });
+            document.querySelector('#newsletter form').addEventListener('submit', (e) => { e.preventDefault(); showToast("Subscribed! (Demo only)"); });
+            document.querySelector('#contact form').addEventListener('submit', (e) => { e.preventDefault(); showToast("Message sent! (Demo only)"); });
+
+            // --- Initial Setup on Page Load ---
+            updateCartUI();
+            checkLoginStatus(); // Check for existing login session
+        });
+    </script>
+</body>
+
+</html>
